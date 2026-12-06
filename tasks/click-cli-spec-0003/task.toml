@@ -1,0 +1,17 @@
+version = "1.0"
+
+[metadata]
+author_name = "Your Team"
+author_email = "team@example.com"
+difficulty_explanation = "Requires exact click semantics: IntRange bounds, envvar precedence, Choice case-sensitivity, multiple options, boolean flag pairs and usage-error exit codes."
+category = "software-engineering"
+tags = ["python", "click", "cli", "generated", "seed-3"]
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 600.0

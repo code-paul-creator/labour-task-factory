@@ -1,0 +1,25 @@
+{
+ "seed": 1,
+ "lo": 1,
+ "hi": 15,
+ "default": 8,
+ "modes": [
+  "slow",
+  "safe",
+  "rich"
+ ],
+ "default_mode": "safe",
+ "sep": "+",
+ "env_var": "FACTORY_COUNT",
+ "tags": [
+  "gray",
+  "navy",
+  "blue",
+  "red"
+ ],
+ "names": [
+  "heidi",
+  "alice",
+  "dave"
+ ]
+}

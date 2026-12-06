@@ -1,0 +1,25 @@
+{
+ "seed": 4,
+ "lo": 1,
+ "hi": 10,
+ "default": 3,
+ "modes": [
+  "slow",
+  "lazy",
+  "strict"
+ ],
+ "default_mode": "slow",
+ "sep": ",",
+ "env_var": "APP_COUNT",
+ "tags": [
+  "gray",
+  "teal",
+  "green",
+  "red"
+ ],
+ "names": [
+  "dave",
+  "erin",
+  "grace"
+ ]
+}

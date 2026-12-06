@@ -1,0 +1,25 @@
+{
+ "seed": 2,
+ "lo": 0,
+ "hi": 7,
+ "default": 4,
+ "modes": [
+  "slow",
+  "debug",
+  "eco"
+ ],
+ "default_mode": "debug",
+ "sep": ";",
+ "env_var": "JOB_COUNT",
+ "tags": [
+  "red",
+  "teal",
+  "plum",
+  "blue"
+ ],
+ "names": [
+  "grace",
+  "frank",
+  "dave"
+ ]
+}

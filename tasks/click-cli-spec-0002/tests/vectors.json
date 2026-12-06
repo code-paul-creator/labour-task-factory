@@ -1,0 +1,349 @@
+{
+ "env_var": "JOB_COUNT",
+ "vectors": [
+  {
+   "category": "default",
+   "argv": [
+    "grace"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "grace|count=4|mode=debug|tags=-\n"
+  },
+  {
+   "category": "boundary_valid",
+   "argv": [
+    "grace",
+    "--count",
+    "7"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "grace|count=7|mode=debug|tags=-\n"
+  },
+  {
+   "category": "boundary_valid",
+   "argv": [
+    "grace",
+    "-c",
+    "0"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "grace|count=0|mode=debug|tags=-\n"
+  },
+  {
+   "category": "out_of_range",
+   "argv": [
+    "grace",
+    "--count",
+    "8"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "out_of_range",
+   "argv": [
+    "grace",
+    "--count",
+    "-1"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "non_int",
+   "argv": [
+    "grace",
+    "--count=abc"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "choice_valid",
+   "argv": [
+    "grace",
+    "--mode",
+    "debug"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "grace|count=4|mode=debug|tags=-\n"
+  },
+  {
+   "category": "choice_case",
+   "argv": [
+    "grace",
+    "--mode",
+    "SLOW"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "choice_invalid",
+   "argv": [
+    "grace",
+    "--mode",
+    "zzz"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "multi_tag",
+   "argv": [
+    "grace",
+    "-t",
+    "red",
+    "-t",
+    "teal",
+    "--tag",
+    "plum"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "grace|count=4|mode=debug|tags=red;teal;plum\n"
+  },
+  {
+   "category": "separator",
+   "argv": [
+    "grace",
+    "-t",
+    "red",
+    "-t",
+    "teal",
+    "--sep",
+    "/"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "grace|count=4|mode=debug|tags=red/teal\n"
+  },
+  {
+   "category": "flag",
+   "argv": [
+    "grace",
+    "--loud",
+    "-t",
+    "red"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "GRACE|COUNT=4|MODE=DEBUG|TAGS=RED\n"
+  },
+  {
+   "category": "flag_order",
+   "argv": [
+    "grace",
+    "--loud",
+    "--quiet"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "grace|count=4|mode=debug|tags=-\n"
+  },
+  {
+   "category": "flag_order",
+   "argv": [
+    "grace",
+    "--quiet",
+    "--loud"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "GRACE|COUNT=4|MODE=DEBUG|TAGS=-\n"
+  },
+  {
+   "category": "missing_arg",
+   "argv": [],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "extra_arg",
+   "argv": [
+    "grace",
+    "extra"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "env_default",
+   "argv": [
+    "grace"
+   ],
+   "env": {
+    "JOB_COUNT": "3"
+   },
+   "exit_code": 0,
+   "stdout": "grace|count=3|mode=debug|tags=-\n"
+  },
+  {
+   "category": "env_precedence",
+   "argv": [
+    "grace",
+    "--count",
+    "1"
+   ],
+   "env": {
+    "JOB_COUNT": "3"
+   },
+   "exit_code": 0,
+   "stdout": "grace|count=1|mode=debug|tags=-\n"
+  },
+  {
+   "category": "env_invalid",
+   "argv": [
+    "grace"
+   ],
+   "env": {
+    "JOB_COUNT": "8"
+   },
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "env_invalid",
+   "argv": [
+    "grace"
+   ],
+   "env": {
+    "JOB_COUNT": "abc"
+   },
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "unknown_option",
+   "argv": [
+    "grace",
+    "--bogus"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "missing_value",
+   "argv": [
+    "grace",
+    "--count"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "frank",
+    "--loud",
+    "--sep",
+    ":",
+    "--mode",
+    "slow",
+    "-t",
+    "red"
+   ],
+   "env": {
+    "JOB_COUNT": "7"
+   },
+   "exit_code": 0,
+   "stdout": "FRANK|COUNT=7|MODE=SLOW|TAGS=RED\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "--loud",
+    "dave",
+    "--mode",
+    "debug",
+    "--sep",
+    "~"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "DAVE|COUNT=4|MODE=DEBUG|TAGS=-\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "dave",
+    "--sep",
+    ":",
+    "-t",
+    "teal"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "dave|count=4|mode=debug|tags=teal\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "grace",
+    "--quiet",
+    "-t",
+    "red",
+    "--mode",
+    "debug",
+    "--count",
+    "5"
+   ],
+   "env": {
+    "JOB_COUNT": "3"
+   },
+   "exit_code": 0,
+   "stdout": "grace|count=5|mode=debug|tags=red\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "--sep",
+    "~",
+    "grace",
+    "--loud",
+    "--mode",
+    "debug",
+    "-t",
+    "plum",
+    "-t",
+    "teal",
+    "-t",
+    "blue"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "GRACE|COUNT=4|MODE=DEBUG|TAGS=PLUM~TEAL~BLUE\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "-t",
+    "teal",
+    "-t",
+    "blue",
+    "--count",
+    "3",
+    "dave",
+    "--sep",
+    ":",
+    "--quiet"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "dave|count=3|mode=debug|tags=teal:blue\n"
+  }
+ ]
+}

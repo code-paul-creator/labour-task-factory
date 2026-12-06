@@ -1,0 +1,344 @@
+{
+ "env_var": "FACTORY_COUNT",
+ "vectors": [
+  {
+   "category": "default",
+   "argv": [
+    "erin"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "erin|count=15|mode=debug|tags=-\n"
+  },
+  {
+   "category": "boundary_valid",
+   "argv": [
+    "erin",
+    "--count",
+    "15"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "erin|count=15|mode=debug|tags=-\n"
+  },
+  {
+   "category": "boundary_valid",
+   "argv": [
+    "erin",
+    "-c",
+    "1"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "erin|count=1|mode=debug|tags=-\n"
+  },
+  {
+   "category": "out_of_range",
+   "argv": [
+    "erin",
+    "--count",
+    "16"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "out_of_range",
+   "argv": [
+    "erin",
+    "--count",
+    "0"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "non_int",
+   "argv": [
+    "erin",
+    "--count=abc"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "choice_valid",
+   "argv": [
+    "erin",
+    "--mode",
+    "eco"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "erin|count=15|mode=eco|tags=-\n"
+  },
+  {
+   "category": "choice_case",
+   "argv": [
+    "erin",
+    "--mode",
+    "PLAIN"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "choice_invalid",
+   "argv": [
+    "erin",
+    "--mode",
+    "zzz"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "multi_tag",
+   "argv": [
+    "erin",
+    "-t",
+    "blue",
+    "-t",
+    "teal",
+    "--tag",
+    "red"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "erin|count=15|mode=debug|tags=blue+teal+red\n"
+  },
+  {
+   "category": "separator",
+   "argv": [
+    "erin",
+    "-t",
+    "blue",
+    "-t",
+    "teal",
+    "--sep",
+    "/"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "erin|count=15|mode=debug|tags=blue/teal\n"
+  },
+  {
+   "category": "flag",
+   "argv": [
+    "erin",
+    "--loud",
+    "-t",
+    "blue"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "ERIN|COUNT=15|MODE=DEBUG|TAGS=BLUE\n"
+  },
+  {
+   "category": "flag_order",
+   "argv": [
+    "erin",
+    "--loud",
+    "--quiet"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "erin|count=15|mode=debug|tags=-\n"
+  },
+  {
+   "category": "flag_order",
+   "argv": [
+    "erin",
+    "--quiet",
+    "--loud"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "ERIN|COUNT=15|MODE=DEBUG|TAGS=-\n"
+  },
+  {
+   "category": "missing_arg",
+   "argv": [],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "extra_arg",
+   "argv": [
+    "erin",
+    "extra"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "env_default",
+   "argv": [
+    "erin"
+   ],
+   "env": {
+    "FACTORY_COUNT": "1"
+   },
+   "exit_code": 0,
+   "stdout": "erin|count=1|mode=debug|tags=-\n"
+  },
+  {
+   "category": "env_precedence",
+   "argv": [
+    "erin",
+    "--count",
+    "8"
+   ],
+   "env": {
+    "FACTORY_COUNT": "1"
+   },
+   "exit_code": 0,
+   "stdout": "erin|count=8|mode=debug|tags=-\n"
+  },
+  {
+   "category": "env_invalid",
+   "argv": [
+    "erin"
+   ],
+   "env": {
+    "FACTORY_COUNT": "16"
+   },
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "env_invalid",
+   "argv": [
+    "erin"
+   ],
+   "env": {
+    "FACTORY_COUNT": "abc"
+   },
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "unknown_option",
+   "argv": [
+    "erin",
+    "--bogus"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "missing_value",
+   "argv": [
+    "erin",
+    "--count"
+   ],
+   "env": {},
+   "exit_code": 2,
+   "stdout": ""
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "heidi",
+    "--count",
+    "1"
+   ],
+   "env": {
+    "FACTORY_COUNT": "9"
+   },
+   "exit_code": 0,
+   "stdout": "heidi|count=1|mode=debug|tags=-\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "--sep",
+    " & ",
+    "erin",
+    "--loud"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "ERIN|COUNT=15|MODE=DEBUG|TAGS=-\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "--count",
+    "13",
+    "--sep",
+    ":",
+    "bob",
+    "--quiet",
+    "--mode",
+    "debug",
+    "-t",
+    "blue",
+    "-t",
+    "gold",
+    "-t",
+    "teal"
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "bob|count=13|mode=debug|tags=blue:gold:teal\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "bob",
+    "--mode",
+    "debug",
+    "--quiet",
+    "-t",
+    "red"
+   ],
+   "env": {
+    "FACTORY_COUNT": "13"
+   },
+   "exit_code": 0,
+   "stdout": "bob|count=13|mode=debug|tags=red\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "--count",
+    "7",
+    "-t",
+    "teal",
+    "-t",
+    "blue",
+    "erin",
+    "--sep",
+    " & "
+   ],
+   "env": {},
+   "exit_code": 0,
+   "stdout": "erin|count=7|mode=debug|tags=teal & blue\n"
+  },
+  {
+   "category": "random_combo",
+   "argv": [
+    "--mode",
+    "plain",
+    "bob",
+    "--quiet",
+    "--sep",
+    ":"
+   ],
+   "env": {
+    "FACTORY_COUNT": "10"
+   },
+   "exit_code": 0,
+   "stdout": "bob|count=10|mode=plain|tags=-\n"
+  }
+ ]
+}

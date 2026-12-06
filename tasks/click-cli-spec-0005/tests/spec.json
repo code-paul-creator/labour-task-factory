@@ -1,0 +1,25 @@
+{
+ "seed": 5,
+ "lo": 2,
+ "hi": 17,
+ "default": 16,
+ "modes": [
+  "debug",
+  "plain",
+  "fast"
+ ],
+ "default_mode": "debug",
+ "sep": ",",
+ "env_var": "TOOL_COUNT",
+ "tags": [
+  "blue",
+  "green",
+  "gold",
+  "navy"
+ ],
+ "names": [
+  "grace",
+  "erin",
+  "alice"
+ ]
+}

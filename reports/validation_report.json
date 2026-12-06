@@ -1,0 +1,97 @@
+[
+ {
+  "task": "click-cli-spec-0001",
+  "checks": {
+   "structure": true,
+   "oracle_reward_1": true,
+   "empty_reward_0": true,
+   "all_mutants_caught": true
+  },
+  "mutants_caught": {
+   "range_off_by_one": true,
+   "env_ignored": true,
+   "wrong_default": true,
+   "tag_order_reversed": true,
+   "mode_case_insensitive": true,
+   "loud_partial": true,
+   "sep_ignored": true
+  },
+  "passed": true
+ },
+ {
+  "task": "click-cli-spec-0002",
+  "checks": {
+   "structure": true,
+   "oracle_reward_1": true,
+   "empty_reward_0": true,
+   "all_mutants_caught": true
+  },
+  "mutants_caught": {
+   "range_off_by_one": true,
+   "env_ignored": true,
+   "wrong_default": true,
+   "tag_order_reversed": true,
+   "mode_case_insensitive": true,
+   "loud_partial": true,
+   "sep_ignored": true
+  },
+  "passed": true
+ },
+ {
+  "task": "click-cli-spec-0003",
+  "checks": {
+   "structure": true,
+   "oracle_reward_1": true,
+   "empty_reward_0": true,
+   "all_mutants_caught": true
+  },
+  "mutants_caught": {
+   "range_off_by_one": true,
+   "env_ignored": true,
+   "wrong_default": true,
+   "tag_order_reversed": true,
+   "mode_case_insensitive": true,
+   "loud_partial": true,
+   "sep_ignored": true
+  },
+  "passed": true
+ },
+ {
+  "task": "click-cli-spec-0004",
+  "checks": {
+   "structure": true,
+   "oracle_reward_1": true,
+   "empty_reward_0": true,
+   "all_mutants_caught": true
+  },
+  "mutants_caught": {
+   "range_off_by_one": true,
+   "env_ignored": true,
+   "wrong_default": true,
+   "tag_order_reversed": true,
+   "mode_case_insensitive": true,
+   "loud_partial": true,
+   "sep_ignored": true
+  },
+  "passed": true
+ },
+ {
+  "task": "click-cli-spec-0005",
+  "checks": {
+   "structure": true,
+   "oracle_reward_1": true,
+   "empty_reward_0": true,
+   "all_mutants_caught": true
+  },
+  "mutants_caught": {
+   "range_off_by_one": true,
+   "env_ignored": true,
+   "wrong_default": true,
+   "tag_order_reversed": true,
+   "mode_case_insensitive": true,
+   "loud_partial": true,
+   "sep_ignored": true
+  },
+  "passed": true
+ }
+]

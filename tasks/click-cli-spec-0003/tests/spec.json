@@ -1,0 +1,25 @@
+{
+ "seed": 3,
+ "lo": 1,
+ "hi": 15,
+ "default": 15,
+ "modes": [
+  "plain",
+  "eco",
+  "debug"
+ ],
+ "default_mode": "debug",
+ "sep": "+",
+ "env_var": "FACTORY_COUNT",
+ "tags": [
+  "blue",
+  "teal",
+  "red",
+  "gold"
+ ],
+ "names": [
+  "erin",
+  "heidi",
+  "bob"
+ ]
+}
